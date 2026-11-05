@@ -66,7 +66,8 @@ sudo nix flake update && nix flake update
 ## System und home-manager upgrade:
 
 ```sh
-cd /etc/nixos && sudo nix flake update && update
+cd /etc/nixos
+sudo nixos-rebuild switch --flake .#tnix
 ```
 
 
