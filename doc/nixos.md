@@ -79,7 +79,7 @@ sudo nix flake update && nix flake update
 
 ```sh
 cd /etc/nixos
-sudo nixos-rebuild switch --flake .#tnix
+sudo nixos-rebuild switch --flake .#nixbook
 ```
 
 
