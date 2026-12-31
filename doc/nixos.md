@@ -50,6 +50,18 @@ nix-channel --add https://github.com/nix-community/home-manager/archive/master.t
 ```nix
 cd /etc/nixos && sudo nix-env --delete-generations old; sudo nix-store --gc --print-roots | egrep -v "^(/nix/var|/run/\w+-system|\{memory|/proc)"; sudo nix store gc; sudo nix-store --optimise; sudo nixos-rebuild boot --flake /etc/nixos#nixbook;
 ```
+Alternative:
+
+```nix
+cd /etc/nixos &&
+sudo nixos-rebuild boot --flake .#nixbook &&
+sudo nix-env \
+  --profile /nix/var/nix/profiles/system \
+  --delete-generations +3 &&
+sudo nix store gc &&
+sudo nix-store --optimise
+```
+
 und
 
 
